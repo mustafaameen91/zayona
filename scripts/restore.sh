@@ -56,6 +56,8 @@ commit;
 SQL
     restore_ -d postgres --data-only < "$dir/users.dump"   # accounts first: app_admins points at them
     restore_ -d postgres < "$dir/app.dump"
+    # database-level setting from migration 3; not part of the dump and the restored history skips that migration
+    psql_ -qc "alter database postgres set timezone to 'Asia/Baghdad'"
     # storage policies live on storage.objects (not in app.dump) and were dropped with is_admin(); keep in sync with migration 13
     psql_ -q <<'SQL'
 create policy products_images on storage.objects for all to authenticated

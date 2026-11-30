@@ -79,7 +79,7 @@ export function ItemEditor({ item }: { item: Item }) {
             <select id="incentive_type" name="incentive_type" className="field h-10 w-28 shrink-0" value={incType} onChange={(e) => setIncType(e.target.value as typeof incType)}>
               <option value="">بدون</option>
               <option value="fixed">مبلغ</option>
-              {item.is_rep && <option value="percent">نسبة %</option>}
+              {item.is_rep && item.currency === "IQD" && <option value="percent">نسبة %</option>}
             </select>
             <input name="incentive_value" aria-label="قيمة الحافز" disabled={!incType} inputMode="decimal" dir="ltr" className="field h-10 text-start" defaultValue={item.incentive_value ?? ""} />
           </div>

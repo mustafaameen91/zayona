@@ -313,7 +313,12 @@ function CashSale({ products, units, customers, reps, defaultRate, submit, pendi
 
   const add = () => {
     if (!pick) return;
-    setLines((ls) => (ls.some((l) => l.product_id === pick) ? ls.map((l) => (l.product_id === pick ? { ...l, qty: l.qty + 1, stock_unit_id: null } : l)) : [...ls, { key: Date.now(), product_id: pick, qty: 1 }]));
+    const tracked = units.some((u) => u.product_id === pick);
+    setLines((ls) =>
+      !tracked && ls.some((l) => l.product_id === pick)
+        ? ls.map((l) => (l.product_id === pick ? { ...l, qty: l.qty + 1 } : l))
+        : [...ls, { key: Date.now(), product_id: pick, qty: 1 }], // IMEI-tracked: one line per piece
+    );
     setPick("");
   };
 
@@ -371,7 +376,7 @@ function CashSale({ products, units, customers, reps, defaultRate, submit, pendi
                         </select>
                       )}
                     </div>
-                    <input aria-label="الكمية" inputMode="numeric" dir="ltr" className="field text-start" value={l.qty} onChange={(e) => setLines((ls) => ls.map((x) => (x.key === l.key ? { ...x, qty: Math.max(1, Math.floor(Number(e.target.value) || 1)), stock_unit_id: null } : x)))} />
+                    <input aria-label="الكمية" inputMode="numeric" dir="ltr" disabled={!!l.stock_unit_id} title={l.stock_unit_id ? "قطعة وحدة لكل IMEI" : undefined} className="field text-start" value={l.qty} onChange={(e) => setLines((ls) => ls.map((x) => (x.key === l.key ? { ...x, qty: Math.max(1, Math.floor(Number(e.target.value) || 1)), stock_unit_id: null } : x)))} />
                     <span className="whitespace-nowrap">{formatMoney(priceOf(p) * l.qty, currency)}</span>
                     <button type="button" aria-label={`حذف ${p.name}`} onClick={() => setLines((ls) => ls.filter((x) => x.key !== l.key))} className="grid place-items-center h-10 w-10 rounded-[var(--radius-control)] text-ink-soft hover:bg-overdue-soft hover:text-overdue">
                       <Trash2 size={18} aria-hidden />

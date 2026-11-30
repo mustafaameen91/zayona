@@ -36,8 +36,9 @@ export async function saveItem(_prev: FormState, fd: FormData): Promise<FormStat
   let incentiveAmount = incType === "fixed" ? incValue! : 0;
   if (incType === "percent") {
     // percent of the employee's own sales in the run's month (reps only)
-    const { data: item } = await supabase.from("payroll_items").select("employee_id, payroll_runs(period)").eq("id", id).single();
+    const { data: item } = await supabase.from("payroll_items").select("employee_id, currency, payroll_runs(period)").eq("id", id).single();
     if (!item?.payroll_runs) return { error: "السطر غير موجود." };
+    if (item.currency !== "IQD") return { error: "حافز النسبة للرواتب بالدينار بس. للراتب بالدولار استخدم مبلغ ثابت." };
     const sales = (await repMonth(supabase, item.payroll_runs.period)).get(item.employee_id)?.value ?? 0;
     incentiveAmount = Math.round((sales * incValue!) / 100);
   }

@@ -30,13 +30,20 @@ export async function createPurchaseOrder(_prev: FormState, fd: FormData): Promi
     if (!pid) return;
     const qty = parseAmount(qtys[i]);
     const cost = parseAmount(costs[i]);
-    const serials = serialsRaw[i].split(/[\n,،]+/).map((s) => s.trim()).filter(Boolean);
+    const serials = (serialsRaw[i] ?? "").split(/[\n,،]+/).map((s) => s.trim()).filter(Boolean);
     if (!qty || !Number.isInteger(qty)) fieldErrors[`row${i}`] = "الكمية لازم تكون عدد صحيح أكبر من صفر.";
     else if (cost === null) fieldErrors[`row${i}`] = "اكتب كلفة الوحدة.";
     else if (serials.length > qty) fieldErrors[`row${i}`] = `أدخلت ${serials.length} رقم تسلسلي والكمية ${qty} بس.`;
     else lines.push({ product_id: pid, qty, unit_cost: cost, serials });
   });
   if (!lines.length && !Object.keys(fieldErrors).some((k) => k.startsWith("row"))) fieldErrors.items = "أضف منتج واحد على الأقل.";
+  const serials = lines.flatMap((l) => l.serials);
+  const repeated = serials.find((s, i) => serials.indexOf(s) !== i);
+  if (repeated) fieldErrors.items = `الرقم التسلسلي ${repeated} مكرر بالأمر.`;
+  else if (serials.length) {
+    const { data: existing } = await supabase.from("stock_units").select("serial").in("serial", serials).limit(1);
+    if (existing?.length) fieldErrors.items = `الرقم التسلسلي ${existing[0].serial} موجود بالمخزن مسبقاً.`;
+  }
   if (Object.keys(fieldErrors).length || "error" in cur) return { fieldErrors, error: "صحّح الحقول المعلّمة." };
 
   const { data: po, error } = await supabase

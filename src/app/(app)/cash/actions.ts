@@ -19,6 +19,7 @@ export async function createTransfer(_prev: FormState, fd: FormData): Promise<Fo
 
   // IQD per USD: selling dollars gives amount × rate dinars; buying dollars gives amount ÷ rate.
   const amountTo = from === "USD" ? Math.round(amount! * rate!) : Math.round((amount! / rate!) * 100) / 100;
+  if (amountTo <= 0) return { fieldErrors: { amount_from: "المبلغ صغير جداً، ناتج التحويل يطلع صفر." } };
   const { data: box } = await supabase.from("box_balances").select("balance").eq("box", from).single();
   if (box && Number(box.balance) < amount!) return { error: `رصيد صندوق ${from === "USD" ? "الدولار" : "الدينار"} ما يكفي.` };
 

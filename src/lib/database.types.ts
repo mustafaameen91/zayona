@@ -948,6 +948,9 @@ isOneToOne: false
 "consume_fifo":
 { Args: { "p_product": string,"p_qty": number }; Returns: number
                            },
+"consume_unit":
+{ Args: { "p_product": string,"p_unit": string }; Returns: number
+                           },
 "create_payroll_run":
 { Args: { "p_period": string }; Returns: string
                            },
