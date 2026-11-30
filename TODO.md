@@ -65,5 +65,5 @@
 - [ ] 6.2 مراجعة الكود (code review)
 - [ ] 6.3 مراجعة التصميم (impeccable critique و polish)
 - [x] 6.4 فحص أمني (Security Audit)، لأن النظام يتعامل ويا فلوس وبيانات عملاء ✅
-- [ ] 6.5 إنشاء ريبو GitHub ورفع المشروع
+- [x] 6.5 إنشاء ريبو GitHub ورفع المشروع ✅
 - [ ] 6.6 التنصيب على سيرفر الشركة (لا تنسى: `max_rows = 10000` بإعدادات Supabase، وتصفير بيانات التجربة، وحذف الحساب التجريبي، وcron يومي: `0 9 * * * curl -H "Authorization: Bearer $CRON_SECRET" https://<host>/api/cron/daily`، ومفاتيح VAPID و CRON_SECRET بالـ env، و`GOTRUE_DISABLE_SIGNUP=true` وطول كلمة المرور 8، وcron النسخ: `30 2 * * * /opt/zayona/scripts/backup.sh` مع `BACKUP_REMOTE` لنسخة خارج السيرفر، وتجربة `scripts/restore.sh --verify` على أول نسخة، وعدم فتح منافذ Studio وقاعدة البيانات للإنترنت)
