@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Panel, Table } from "@/components/ui";
-import { formatMoney } from "@/lib/money";
+import { StatCard } from "@/components/StatCard";
+import { HandCoins, Hourglass, Package, Percent, Receipt, Sigma, TrendingUp, TriangleAlert, type LucideIcon } from "lucide-react";
+import { formatAmount, formatMoney } from "@/lib/money";
 import { formatDate, todayBaghdad } from "@/lib/dates";
 import { categoryLabel, type Category } from "@/lib/catalog";
 import { LEDGER_KIND } from "@/lib/ledger";
@@ -26,13 +28,8 @@ type R = {
   overdue: number;
 };
 
-function Kpi({ label, value, tone = "" }: { label: string; value: number; tone?: string }) {
-  return (
-    <Panel className="px-4 py-3.5">
-      <p className="text-[13px] text-ink-soft">{label}</p>
-      <p className={`mt-1 text-[18px] font-semibold ${tone}`}>{formatMoney(value)}</p>
-    </Panel>
-  );
+function Kpi({ label, value, tone = "", icon = Sigma, chip = "emerald" }: { label: string; value: number; tone?: string; icon?: LucideIcon; chip?: "emerald" | "gold" | "blue" | "red" }) {
+  return <StatCard icon={icon} tone={chip} label={label} value={formatAmount(value)} unit="د.ع" danger={tone === "text-overdue"} />;
 }
 
 const isDate = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -67,16 +64,16 @@ export default async function ReportsPage(props: PageProps<"/reports">) {
 
       <h2 className="mb-3 text-[16px] font-semibold">المبيعات والأرباح</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-4">
-        <Kpi label={`المبيعات (${r.sales.count})`} value={r.sales.total} />
-        <Kpi label="الكلفة (FIFO)" value={r.sales.cost} />
-        <Kpi label="الربح" value={r.sales.profit} tone={r.sales.profit >= 0 ? "text-paid" : "text-overdue"} />
-        <Kpi label="الخصومات" value={r.sales.discounts} />
+        <Kpi icon={Receipt} label={`المبيعات (${r.sales.count})`} value={r.sales.total} />
+        <Kpi icon={Package} chip="blue" label="الكلفة (FIFO)" value={r.sales.cost} />
+        <Kpi icon={TrendingUp} chip="gold" label="الربح" value={r.sales.profit} tone={r.sales.profit >= 0 ? "" : "text-overdue"} />
+        <Kpi icon={Percent} chip="red" label="الخصومات" value={r.sales.discounts} />
       </div>
       <p className="-mt-2 mb-4 text-[13px] text-ink-soft">
         هامش الربح: {r.sales.total ? ((r.sales.profit / r.sales.total) * 100).toFixed(1) : "0"}%. الربح ينحسب يوم البيع، والمستحصل فعلياً تحت.
       </p>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mb-8">
-        <Table>
+        <Table minWidth={0}>
           <thead>
             <tr>
               <th>التصنيف</th>
@@ -104,7 +101,7 @@ export default async function ReportsPage(props: PageProps<"/reports">) {
             ))}
           </tbody>
         </Table>
-        <Table>
+        <Table minWidth={0}>
           <thead>
             <tr>
               <th>الخطة</th>
@@ -134,9 +131,9 @@ export default async function ReportsPage(props: PageProps<"/reports">) {
 
       <h2 className="mb-3 text-[16px] font-semibold">الاستحصال والديون</h2>
       <div className="grid gap-3 sm:grid-cols-3 mb-4">
-        <Kpi label="المستحصل بالفترة" value={collected} />
-        <Kpi label="الباقي بذمة العملاء" value={r.outstanding} />
-        <Kpi label="المتأخر اليوم" value={r.overdue} tone={r.overdue ? "text-overdue" : ""} />
+        <Kpi icon={HandCoins} chip="gold" label="المستحصل بالفترة" value={collected} />
+        <Kpi icon={Hourglass} chip="blue" label="الباقي بذمة العملاء" value={r.outstanding} />
+        <Kpi icon={TriangleAlert} chip="red" label="المتأخر اليوم" value={r.overdue} tone={r.overdue ? "text-overdue" : ""} />
       </div>
       <div className="mb-8 flex flex-wrap gap-2">
         {r.collected.map((c) => (
@@ -148,7 +145,7 @@ export default async function ReportsPage(props: PageProps<"/reports">) {
 
       <h2 className="mb-3 text-[16px] font-semibold">الإيرادات والمصروفات</h2>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 mb-8">
-        <Table>
+        <Table minWidth={0}>
           <thead>
             <tr>
               <th>داخل</th>
@@ -170,7 +167,7 @@ export default async function ReportsPage(props: PageProps<"/reports">) {
             </tr>
           </tbody>
         </Table>
-        <Table>
+        <Table minWidth={0}>
           <thead>
             <tr>
               <th>طالع</th>
@@ -209,7 +206,7 @@ export default async function ReportsPage(props: PageProps<"/reports">) {
       </Panel>
 
       <h2 className="mb-3 text-[16px] font-semibold">المندوبين</h2>
-      <Table>
+      <Table minWidth={0}>
         <thead>
           <tr>
             <th>المندوب</th>

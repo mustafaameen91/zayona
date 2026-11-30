@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Banknote, PieChart } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import { FileText, Printer } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { EmptyState, Panel, Table } from "@/components/ui";
-import { formatMoney, type Currency } from "@/lib/money";
+import { formatMoney, type Currency, formatAmount } from "@/lib/money";
 import { formatDate, todayBaghdad } from "@/lib/dates";
 import { monthRange, readMonth } from "@/lib/ledger";
 import { ExpenseForm, TypeForm } from "./ExpenseForms";
@@ -47,6 +49,11 @@ export default async function ExpensesPage(props: PageProps<"/expenses">) {
             </select>
             <button className="btn-quiet">عرض</button>
           </form>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+            <StatCard icon={Banknote} tone="red" label="مصروفات الشهر" value={formatAmount(total)} unit="د.ع" note={`${expenses?.length ?? 0} مصروف`} />
+            <StatCard icon={PieChart} tone="gold" label="أكبر بند" value={byType[0]?.name ?? "—"} note={byType[0] ? `${formatAmount(byType[0].sum)} د.ع` : undefined} />
+            <StatCard icon={FileText} tone="blue" label="بإيصال" value={`${receipts.length} من ${expenses?.length ?? 0}`} />
+          </div>
           {byType.length > 1 && (
             <div className="flex flex-wrap gap-2">
               {byType.map((t) => (

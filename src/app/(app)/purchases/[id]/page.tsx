@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Banknote, Coins, Package, Truck } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { Badge, Panel, Table } from "@/components/ui";
+import {Badge, Table } from "@/components/ui";
 import { formatMoney, type Currency } from "@/lib/money";
 import { formatDate } from "@/lib/dates";
 import { PO_PAYMENT, PO_STATUS } from "@/lib/purchases";
@@ -27,18 +28,11 @@ export default async function PurchasePage(props: PageProps<"/purchases/[id]">) 
     <>
       <PageHeader title={`أمر شراء #${po.number}`} description={`${po.suppliers?.name} · ${formatDate(po.order_date)}`} actions={<Badge tone={st.tone}>{st.label}</Badge>} />
 
-      <div className="grid gap-3 sm:grid-cols-4 mb-6">
-        {[
-          ["المورد", <Link key="s" href={`/suppliers/${po.suppliers?.id}`} className="hover:underline underline-offset-4">{po.suppliers?.name}</Link>],
-          ["الدفع", PO_PAYMENT[po.payment]],
-          ["العملة", cur === "USD" ? `دولار · بسعر ${Number(po.fx_rate).toLocaleString("en-US")}` : "دينار"],
-          ["المجموع", <span key="t">{formatMoney(total?.total, cur)}{cur === "USD" && <span className="block text-[13px] font-normal text-ink-soft">{formatMoney(total?.total_iqd)}</span>}</span>],
-        ].map(([label, value], i) => (
-          <Panel key={i} className="px-5 py-4">
-            <p className="text-[13.5px] text-ink-soft">{label}</p>
-            <p className="mt-1 text-[16px] font-semibold">{value}</p>
-          </Panel>
-        ))}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4 mb-6">
+        <StatCard icon={Truck} label="المورد" value={po.suppliers?.name ?? "—"} href={`/suppliers/${po.suppliers?.id}`} />
+        <StatCard icon={Banknote} tone="gold" label="الدفع" value={PO_PAYMENT[po.payment]} note={po.payment === "cash" ? "ينسدد من الصندوق عند الاستلام" : "يبقى دين بذمتنا"} />
+        <StatCard icon={Coins} tone="blue" label="العملة" value={cur === "USD" ? "دولار" : "دينار"} note={cur === "USD" ? `بسعر ${Number(po.fx_rate).toLocaleString("en-US")}` : undefined} />
+        <StatCard icon={Package} label="المجموع" value={formatMoney(total?.total, cur)} note={cur === "USD" ? formatMoney(total?.total_iqd) : `${total?.units ?? 0} قطعة`} />
       </div>
 
       <Table>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { HandCoins, Hourglass, Receipt, TriangleAlert } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FileText, Pencil, Plus, Printer } from "lucide-react";
@@ -6,7 +8,7 @@ import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, EmptyState, Panel, Table } from "@/components/ui";
 import { InstallmentChain } from "@/components/InstallmentChain";
-import { formatMoney, type Currency } from "@/lib/money";
+import { formatMoney, type Currency, formatAmount } from "@/lib/money";
 import { count, formatDate } from "@/lib/dates";
 import { SALE_STATUS, PAYMENT_KIND } from "@/lib/sales";
 
@@ -81,18 +83,11 @@ export default async function CustomerPage(props: PageProps<"/customers/[id]">) 
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-4 mb-6">
-        {[
-          ["مجموع الأقساط", totals.total, ""],
-          ["المسدد", totals.paid, ""],
-          ["المتبقي", totals.remaining, ""],
-          ["المتأخر", totals.overdue, totals.overdue > 0 ? "text-overdue" : ""],
-        ].map(([label, v, cls]) => (
-          <Panel key={label as string} className="px-5 py-4">
-            <p className="text-[13.5px] text-ink-soft">{label}</p>
-            <p className={`mt-1 text-[19px] font-semibold ${cls}`}>{formatMoney(v as number)}</p>
-          </Panel>
-        ))}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4 mb-6">
+        <StatCard icon={Receipt} label="مجموع الأقساط" value={formatAmount(totals.total)} unit="د.ع" note={count(inst.length, "بيعة", "بيعات")} />
+        <StatCard icon={HandCoins} tone="gold" label="المسدد" value={formatAmount(totals.paid)} unit="د.ع" note={totals.total ? `${Math.round((totals.paid / totals.total) * 100)}% من المجموع` : undefined} />
+        <StatCard icon={Hourglass} tone="blue" label="المتبقي" value={formatAmount(totals.remaining)} unit="د.ع" />
+        <StatCard icon={TriangleAlert} tone="red" label="المتأخر" value={formatAmount(totals.overdue)} unit="د.ع" danger={totals.overdue > 0} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] items-start">

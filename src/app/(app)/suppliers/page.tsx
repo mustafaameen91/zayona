@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { ClipboardList, Scale, Truck } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, EmptyState, Table } from "@/components/ui";
-import { formatMoney } from "@/lib/money";
+import { formatMoney, formatAmount } from "@/lib/money";
 
 export const metadata: Metadata = { title: "الموردين" };
 
@@ -27,6 +29,11 @@ export default async function SuppliersPage() {
           </Link>
         }
       />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={Truck} label="الموردين" value={String(suppliers?.filter((x) => x.active).length ?? 0)} note="فعّالين" />
+        <StatCard icon={Scale} tone="red" label="بذمتنا للموردين" value={formatAmount([...balanceOf.values()].reduce((a, b) => a + Math.max(0, b), 0))} unit="د.ع" danger={[...balanceOf.values()].some((b) => b > 0)} />
+        <StatCard icon={ClipboardList} tone="blue" label="أوامر الشراء" value="عرض" href="/purchases" />
+      </div>
       {!suppliers?.length ? (
         <EmptyState title="ماكو موردين لحد هسه" body="أضف المورد أول، وبعدها تقدر تسوي أمر شراء منه." action={{ href: "/suppliers/new", label: "إضافة مورد" }} />
       ) : (

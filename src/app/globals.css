@@ -52,7 +52,7 @@
 
   --radius-panel: 18px;
   --radius-control: 12px;
-  --shadow-card: 0 1px 2px rgba(16, 40, 32, 0.04), 0 8px 24px -12px rgba(16, 40, 32, 0.12);
+  --shadow-card: 0 1px 2px rgba(16, 40, 32, 0.05); /* the frame is the border; the shadow only grounds it */
 }
 
 @layer base {
@@ -85,7 +85,7 @@
 
 @layer components {
   .card {
-    @apply rounded-[var(--radius-panel)] bg-panel shadow-[var(--shadow-card)];
+    @apply rounded-[var(--radius-panel)] border border-line bg-panel shadow-[var(--shadow-card)];
   }
   .field {
     @apply block w-full rounded-[var(--radius-control)] border border-line bg-panel px-3.5 h-11 text-[15px] text-ink placeholder:text-ink-faint transition-colors duration-150 hover:border-[#d3dcd8] focus:border-velvet-700 focus:outline-none focus:ring-4 focus:ring-velvet-100 disabled:opacity-60 aria-[invalid=true]:border-overdue aria-[invalid=true]:bg-overdue-soft;
@@ -94,7 +94,7 @@
     @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[var(--radius-control)] bg-velvet-900 text-white text-[15px] font-medium shadow-[0_6px_16px_-8px_rgba(11,90,69,0.6)] transition-colors duration-150 hover:bg-velvet-800 active:bg-velvet-950 disabled:opacity-60 disabled:pointer-events-none;
   }
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-[var(--radius-control)] bg-panel text-ink text-[15px] shadow-[var(--shadow-card)] transition-colors duration-150 hover:bg-velvet-50 active:bg-velvet-100 disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-[var(--radius-control)] border border-line bg-panel text-ink text-[15px] shadow-[var(--shadow-card)] transition-colors duration-150 hover:bg-velvet-50 active:bg-velvet-100 disabled:opacity-60;
   }
 }
 

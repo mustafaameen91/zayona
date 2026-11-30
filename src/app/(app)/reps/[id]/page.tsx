@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Smartphone, TrendingUp, Users } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { repMonth } from "@/lib/reps";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { Badge, EmptyState, Panel, Table } from "@/components/ui";
-import { formatMoney } from "@/lib/money";
+import {Badge, EmptyState, Table } from "@/components/ui";
+import { formatMoney, formatAmount } from "@/lib/money";
 import { todayBaghdad } from "@/lib/dates";
 
 export const metadata: Metadata = { title: "مندوب" };
@@ -31,17 +33,10 @@ export default async function RepPage(props: PageProps<"/reps/[id]">) {
   return (
     <>
       <PageHeader title={rep.name} description={rep.phone ?? "مندوب"} />
-      <div className="grid gap-3 sm:grid-cols-3 mb-6">
-        {[
-          ["العملاء", String(customers?.length ?? 0)],
-          ["أجهزة هذا الشهر", String(s?.devices ?? 0)],
-          ["مبيعات هذا الشهر", formatMoney(s?.value ?? 0)],
-        ].map(([l, v]) => (
-          <Panel key={l} className="px-5 py-4">
-            <p className="text-[13.5px] text-ink-soft">{l}</p>
-            <p className="mt-1 text-[19px] font-semibold">{v}</p>
-          </Panel>
-        ))}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={Users} label="العملاء" value={String(customers?.length ?? 0)} />
+        <StatCard icon={Smartphone} tone="blue" label="أجهزة هذا الشهر" value={String(s?.devices ?? 0)} />
+        <StatCard icon={TrendingUp} tone="gold" label="مبيعات هذا الشهر" value={formatAmount(s?.value ?? 0)} unit="د.ع" />
       </div>
       {!customers?.length ? (
         <EmptyState title="ماكو عملاء لهذا المندوب" body="اربط العميل بالمندوب من صفحة تعديل العميل." />

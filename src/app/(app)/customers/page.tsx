@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Hourglass, TriangleAlert, Users } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, EmptyState, Table } from "@/components/ui";
-import { formatMoney } from "@/lib/money";
+import { formatMoney, formatAmount } from "@/lib/money";
 
 export const metadata: Metadata = { title: "العملاء" };
 
@@ -43,6 +45,11 @@ export default async function CustomersPage(props: PageProps<"/customers">) {
           </Link>
         }
       />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={Users} label={show === "disabled" ? "عملاء موقوفين" : "عملاء فعّالين"} value={String(customers?.length ?? 0)} />
+        <StatCard icon={Hourglass} tone="blue" label="الباقي بذمة العملاء" value={formatAmount([...owed.values()].reduce((a, o) => a + o.remaining, 0))} unit="د.ع" />
+        <StatCard icon={TriangleAlert} tone="red" label="المتأخر" value={formatAmount([...owed.values()].reduce((a, o) => a + o.overdue, 0))} unit="د.ع" href="/collections?tab=overdue" danger={[...owed.values()].some((o) => o.overdue > 0)} />
+      </div>
       <form className="mb-4 flex flex-wrap gap-2" role="search">
         <input name="q" defaultValue={q} placeholder="ابحث بالاسم أو الهاتف" className="field max-w-xs" aria-label="بحث" />
         <select name="rep" defaultValue={rep} className="field w-auto" aria-label="المندوب">

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { BadgeCheck, Banknote, CalendarCheck, HandCoins, Landmark, Sigma } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { EmptyState, Panel, Table } from "@/components/ui";
-import { formatMoney, type Currency } from "@/lib/money";
+import {EmptyState, Table } from "@/components/ui";
+import { formatMoney, type Currency, formatAmount } from "@/lib/money";
 import { formatDate, todayBaghdad } from "@/lib/dates";
 import { LEDGER_KIND, monthRange, readMonth } from "@/lib/ledger";
 
@@ -31,17 +33,13 @@ export default async function IncomePage(props: PageProps<"/income">) {
         <input type="month" name="month" defaultValue={month} dir="ltr" className="field w-auto" aria-label="الشهر" />
         <button className="btn-quiet">عرض</button>
       </form>
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6 mb-6">
-        {[
-          ...SALES_KINDS.map((k) => [LEDGER_KIND[k], byKind[k]] as const),
-          ["تعزيز صندوق", injTotal] as const,
-          ["المجموع", salesTotal + injTotal] as const,
-        ].map(([label, v], i, arr) => (
-          <Panel key={label} className={`px-4 py-3.5 ${i === arr.length - 1 ? "border-velvet-900" : ""}`}>
-            <p className="text-[13px] text-ink-soft">{label}</p>
-            <p className="mt-1 text-[17px] font-semibold">{formatMoney(v)}</p>
-          </Panel>
-        ))}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-6 mb-6">
+        <StatCard icon={Banknote} label={LEDGER_KIND.cash_sale} value={formatAmount(byKind.cash_sale)} unit="د.ع" />
+        <StatCard icon={CalendarCheck} tone="blue" label={LEDGER_KIND.down_payment} value={formatAmount(byKind.down_payment)} unit="د.ع" />
+        <StatCard icon={HandCoins} tone="gold" label={LEDGER_KIND.installment} value={formatAmount(byKind.installment)} unit="د.ع" />
+        <StatCard icon={BadgeCheck} label={LEDGER_KIND.payoff} value={formatAmount(byKind.payoff)} unit="د.ع" />
+        <StatCard icon={Landmark} tone="blue" label="تعزيز صندوق" value={formatAmount(injTotal)} unit="د.ع" note="دين بذمة الشركة" />
+        <StatCard icon={Sigma} tone="gold" label="المجموع" value={formatAmount(salesTotal + injTotal)} unit="د.ع" />
       </div>
       <p className="mb-6 text-[13.5px] text-ink-soft">
         إيرادات المبيعات {formatMoney(salesTotal)}. تعزيز الصندوق إيراد، بس يظل دين بذمة الشركة للشريك (شوف «الشركاء»).

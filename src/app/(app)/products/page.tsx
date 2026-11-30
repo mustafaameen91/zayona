@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Boxes, Package, PackageX } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, EmptyState, Table } from "@/components/ui";
 import { CATEGORIES, categoryLabel, type Category } from "@/lib/catalog";
-import { formatMoney } from "@/lib/money";
+import { formatMoney, formatAmount } from "@/lib/money";
 
 export const metadata: Metadata = { title: "المنتجات" };
 
@@ -33,6 +35,11 @@ export default async function ProductsPage(props: PageProps<"/products">) {
         }
       />
 
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={Package} label="المنتجات" value={String(products?.filter((p) => p.active).length ?? 0)} note="فعّالة" />
+        <StatCard icon={Boxes} tone="blue" label="قطع بالمخزن" value={formatAmount((products ?? []).reduce((a, p) => a + (qtyOf.get(p.id) ?? 0), 0))} href="/inventory" />
+        <StatCard icon={PackageX} tone="red" label="منخفضة" value={String((products ?? []).filter((p) => p.active && (qtyOf.get(p.id) ?? 0) <= p.low_stock_threshold).length)} href="/purchases/new" />
+      </div>
       <form className="mb-4 flex flex-wrap gap-2" role="search">
         <input name="q" defaultValue={q} placeholder="ابحث بالاسم أو الماركة أو الموديل" className="field max-w-xs" aria-label="بحث" />
         <select name="cat" defaultValue={cat} className="field w-auto" aria-label="التصنيف">

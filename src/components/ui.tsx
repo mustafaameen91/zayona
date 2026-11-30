@@ -146,10 +146,10 @@ export function EmptyState({ title, body, action }: { title: string; body: strin
 }
 
 /** Table shell: scrolls sideways on phones instead of squashing columns. */
-export function Table({ children }: { children: ReactNode }) {
+export function Table({ children, minWidth = 640 }: { children: ReactNode; minWidth?: number }) {
   return (
     <Panel className="relative overflow-x-auto">
-      <table className="w-full min-w-[640px] text-[14.5px] [&_th]:h-12 [&_th]:px-5 [&_th]:text-start [&_th]:text-[12.5px] [&_th]:font-medium [&_th]:text-ink-faint [&_th]:border-b [&_th]:border-line [&_td]:px-5 [&_td]:py-3.5 [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0 [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-velvet-50/60">
+      <table style={{ minWidth }} className="w-full text-[14.5px] [&_th]:h-12 [&_th]:px-5 [&_th]:text-start [&_th]:text-[12.5px] [&_th]:font-medium [&_th]:text-ink-faint [&_th]:border-b [&_th]:border-line [&_td]:px-5 [&_td]:py-3.5 [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0 [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-velvet-50/60">
         {children}
       </table>
     </Panel>

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { ClipboardList, HandCoins, Scale } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Pencil, Printer } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getSettings } from "@/lib/settings";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { EmptyState, Panel, Table } from "@/components/ui";
-import { formatMoney, type Currency } from "@/lib/money";
+import {EmptyState, Table } from "@/components/ui";
+import { formatMoney, type Currency, formatAmount } from "@/lib/money";
 import { PaymentForm } from "./PaymentForm";
 import { formatDate, todayBaghdad } from "@/lib/dates";
 
@@ -47,17 +49,10 @@ export default async function SupplierPage(props: PageProps<"/suppliers/[id]">) 
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-3 mb-6">
-        {[
-          ["مجموع المشتريات", purchases, ""],
-          ["مجموع التسديدات", paid, ""],
-          ["المتبقي بذمتنا", purchases - paid, purchases - paid > 0 ? "text-due" : ""],
-        ].map(([label, value, cls]) => (
-          <Panel key={label as string} className="px-5 py-4">
-            <p className="text-[13.5px] text-ink-soft">{label}</p>
-            <p className={`mt-1 text-[20px] font-semibold ${cls}`}>{formatMoney(value as number)}</p>
-          </Panel>
-        ))}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={ClipboardList} label="مجموع المشتريات" value={formatAmount(purchases)} unit="د.ع" />
+        <StatCard icon={HandCoins} tone="gold" label="مجموع التسديدات" value={formatAmount(paid)} unit="د.ع" />
+        <StatCard icon={Scale} tone="red" label="المتبقي بذمتنا" value={formatAmount(purchases - paid)} unit="د.ع" danger={purchases - paid > 0} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">

@@ -14,7 +14,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
       <div className="lg:ms-64">
         <TopBar userLabel={email ?? ""} overdue={count ?? 0} />
         <main className="min-h-dvh px-4 pt-5 pb-28 lg:px-10 lg:pt-1 lg:pb-12">
-          <div className="mx-auto max-w-7xl">{children}</div>
+          <div>{children}</div>
         </main>
       </div>
       <MobileBottomNav />

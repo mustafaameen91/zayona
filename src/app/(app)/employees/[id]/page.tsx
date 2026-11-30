@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { HandCoins, Hourglass, Wallet } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { Panel, Table } from "@/components/ui";
+import {Table } from "@/components/ui";
 import { formatMoney, type Currency } from "@/lib/money";
 import { formatDate, formatPeriod, todayBaghdad } from "@/lib/dates";
 import { EmployeeForm } from "../EmployeeForm";
@@ -31,17 +33,10 @@ export default async function EmployeePage(props: PageProps<"/employees/[id]">) 
           <EmployeeForm employee={employee} />
           <section>
             <h2 className="text-[16px] font-semibold mb-3">السلف</h2>
-            <div className="grid gap-3 sm:grid-cols-3 mb-4">
-              {[
-                ["مجموع السلف", balance?.given],
-                ["انخصم من الراتب", balance?.deducted],
-                ["الباقي عليه", balance?.outstanding],
-              ].map(([l, v]) => (
-                <Panel key={l as string} className="px-5 py-4">
-                  <p className="text-[13.5px] text-ink-soft">{l}</p>
-                  <p className={`mt-1 text-[18px] font-semibold ${l === "الباقي عليه" && Number(v) > 0 ? "text-due" : ""}`}>{formatMoney(Number(v ?? 0), cur)}</p>
-                </Panel>
-              ))}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 mb-4">
+              <StatCard icon={Wallet} label="مجموع السلف" value={formatMoney(Number(balance?.given ?? 0), cur)} />
+              <StatCard icon={HandCoins} tone="gold" label="انخصم من الراتب" value={formatMoney(Number(balance?.deducted ?? 0), cur)} />
+              <StatCard icon={Hourglass} tone="red" label="الباقي عليه" value={formatMoney(Number(balance?.outstanding ?? 0), cur)} danger={Number(balance?.outstanding ?? 0) > 0} />
             </div>
             {(advances?.length || deductions?.length) ? (
               <Table>

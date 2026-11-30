@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ClipboardList, FilePen, PackageCheck } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
@@ -29,6 +31,11 @@ export default async function PurchasesPage() {
           </Link>
         }
       />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={ClipboardList} label="أوامر الشراء" value={String(orders?.length ?? 0)} note="آخر 200" />
+        <StatCard icon={FilePen} tone="gold" label="مسودات تنتظر الاستلام" value={String(orders?.filter((o) => o.status === "draft").length ?? 0)} />
+        <StatCard icon={PackageCheck} tone="blue" label="مستلمة" value={String(orders?.filter((o) => o.status === "received").length ?? 0)} href="/inventory" />
+      </div>
       {!orders?.length ? (
         <EmptyState title="ماكو أوامر شراء" body="أمر الشراء يدخل البضاعة للمخزن بكلفتها، ومنه تنحسب الأرباح." action={{ href: "/purchases/new", label: "أمر شراء جديد" }} />
       ) : (

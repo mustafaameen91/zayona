@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { HandCoins, Hourglass, Receipt, TrendingUp } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Printer } from "lucide-react";
@@ -7,7 +9,7 @@ import { getSettings } from "@/lib/settings";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, Panel, Table } from "@/components/ui";
 import { InstallmentChain } from "@/components/InstallmentChain";
-import { formatMoney, type Currency } from "@/lib/money";
+import { formatAmount, formatMoney, type Currency } from "@/lib/money";
 import { count, formatDate, todayBaghdad } from "@/lib/dates";
 import { frequencyLabel } from "@/lib/plans";
 import { PAYMENT_KIND, SALE_STATUS } from "@/lib/sales";
@@ -59,17 +61,14 @@ export default async function SalePage(props: PageProps<"/sales/[id]">) {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] items-start">
         <div className="flex flex-col gap-6">
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              ["المبلغ الكلي", formatMoney(sale.total, cur)],
-              [isInst ? "المسدد (مع المقدمة)" : "المدفوع", formatMoney(Number(sale.total) - remaining, cur)],
-              [isInst ? "المتبقي" : "الربح", isInst ? formatMoney(remaining) : formatMoney(Number(sale.total_iqd) - Number(sale.cost_iqd))],
-            ].map(([label, value]) => (
-              <Panel key={label} className="px-5 py-4">
-                <p className="text-[13.5px] text-ink-soft">{label}</p>
-                <p className="mt-1 text-[19px] font-semibold">{value}</p>
-              </Panel>
-            ))}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+            <StatCard icon={Receipt} label="المبلغ الكلي" value={formatAmount(sale.total)} unit={cur === "USD" ? "$" : "د.ع"} note={Number(sale.discount_amount) ? `بعد خصم ${formatMoney(sale.discount_amount, cur)}` : undefined} />
+            <StatCard icon={HandCoins} tone="gold" label={isInst ? "المسدد (مع المقدمة)" : "المدفوع"} value={formatAmount(Number(sale.total) - remaining)} unit={cur === "USD" ? "$" : "د.ع"} />
+            {isInst ? (
+              <StatCard icon={Hourglass} tone={overdue.length ? "red" : "blue"} label="المتبقي" value={formatAmount(remaining)} unit="د.ع" danger={overdue.length > 0} note={next ? `القسط الجاي ${formatDate(next.due_date)}` : "مسددة"} />
+            ) : (
+              <StatCard icon={TrendingUp} tone="blue" label="الربح" value={formatAmount(Number(sale.total_iqd) - Number(sale.cost_iqd))} unit="د.ع" note="البيع ناقص كلفة FIFO" />
+            )}
           </div>
 
           {isInst && schedule && schedule.length > 0 && (

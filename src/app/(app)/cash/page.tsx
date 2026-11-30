@@ -42,9 +42,20 @@ export default async function CashPage(props: PageProps<"/cash">) {
       <PageHeader title="الصناديق" description="الرصيد محسوب من كل حركة فلوس: المبيعات والأقساط، والمصروفات، والموردين، والشركاء، والتحويلات." />
       <div className="grid gap-3 sm:grid-cols-2 mb-6">
         {(["IQD", "USD"] as const).map((c) => (
-          <Link key={c} href={`?box=${c}&month=${month}`} aria-current={box === c ? "true" : undefined} className={`rounded-[var(--radius-panel)] border px-5 py-4 transition-colors ${box === c ? "border-velvet-900 bg-velvet-900 text-white" : "border-line bg-panel hover:border-velvet-200"}`}>
-            <p className={`text-[13.5px] ${box === c ? "text-velvet-100" : "text-ink-soft"}`}>صندوق {c === "IQD" ? "الدينار" : "الدولار"}</p>
-            <p className={`mt-1 text-[24px] font-semibold ${balanceOf(c) < 0 ? (box === c ? "text-gold-300" : "text-overdue") : ""}`}>{formatMoney(balanceOf(c), c)}</p>
+          <Link
+            key={c}
+            href={`?box=${c}&month=${month}`}
+            aria-current={box === c ? "true" : undefined}
+            className={`relative overflow-hidden rounded-[22px] px-6 py-5 transition-colors ${box === c ? "text-white shadow-[0_18px_40px_-18px_rgba(11,90,69,0.75)] bg-[linear-gradient(135deg,#0e6b52_0%,#0b5a45_45%,#06402f_100%)]" : "card hover:border-velvet-200"}`}
+          >
+            {box === c && (
+              <svg aria-hidden className="absolute -start-8 -top-10 h-44 w-44 opacity-[0.13]" viewBox="140 120 232 300">
+                <path d="M156 404 V236 a100 100 0 0 1 200 0 V404" fill="none" stroke="#E2CC9A" strokeWidth="18" />
+              </svg>
+            )}
+            <p className={`relative text-[13.5px] ${box === c ? "text-white/75" : "text-ink-soft"}`}>صندوق {c === "IQD" ? "الدينار" : "الدولار"}</p>
+            <p className={`relative mt-2 text-[28px] font-semibold tracking-[-0.01em] ${balanceOf(c) < 0 ? (box === c ? "text-gold-300" : "text-overdue") : ""}`}>{formatMoney(balanceOf(c), c)}</p>
+            <p className={`relative mt-1 text-[12.5px] ${box === c ? "text-gold-300" : "text-ink-faint"}`}>{box === c ? "معروض بالكشف تحت" : "اضغط لعرض كشفه"}</p>
           </Link>
         ))}
       </div>

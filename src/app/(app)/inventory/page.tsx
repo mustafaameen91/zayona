@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Headphones, PackageX, Plug, Smartphone } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
-import { Badge, EmptyState, Panel, Table } from "@/components/ui";
+import {Badge, EmptyState, Table } from "@/components/ui";
 import { CATEGORIES, categoryLabel } from "@/lib/catalog";
-import { formatMoney } from "@/lib/money";
+import { formatMoney, formatAmount } from "@/lib/money";
 
 export const metadata: Metadata = { title: "المخزون" };
 
@@ -26,17 +28,11 @@ export default async function InventoryPage() {
   return (
     <>
       <PageHeader title="المخزون" description="القيمة محسوبة بكلفة الشراء (FIFO) بالدينار" />
-      <div className="grid gap-3 sm:grid-cols-4 mb-6">
-        {byCat.map((c) => (
-          <Panel key={c.value} className="px-5 py-4">
-            <p className="text-[13.5px] text-ink-soft">{c.label}</p>
-            <p className="mt-1 text-[18px] font-semibold">{formatMoney(c.total)}</p>
-          </Panel>
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4 mb-6">
+        {byCat.map((c, i) => (
+          <StatCard key={c.value} icon={[Plug, Smartphone, Headphones][i]} tone={(["emerald", "blue", "gold"] as const)[i]} label={c.label} value={formatAmount(c.total)} unit="د.ع" note={`${rows.filter((r) => r.category === c.value).reduce((a, r) => a + r.qty, 0)} قطعة`} />
         ))}
-        <Panel className="px-5 py-4">
-          <p className="text-[13.5px] text-ink-soft">منتجات منخفضة</p>
-          <p className={`mt-1 text-[18px] font-semibold ${lowCount ? "text-due" : ""}`}>{lowCount}</p>
-        </Panel>
+        <StatCard icon={PackageX} tone="red" label="منتجات منخفضة" value={String(lowCount)} danger={lowCount > 0} note={lowCount ? "تحتاج أمر شراء" : "المخزون زين"} href="/purchases/new" />
       </div>
       {!rows.length ? (
         <EmptyState title="المخزن فارغ" body="البضاعة تدخل المخزن من استلام أوامر الشراء." action={{ href: "/purchases/new", label: "أمر شراء جديد" }} />

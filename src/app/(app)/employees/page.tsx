@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { BadgeDollarSign, UserRound, Wallet } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, EmptyState, Table } from "@/components/ui";
-import { formatMoney, type Currency } from "@/lib/money";
+import { formatMoney, type Currency, formatAmount } from "@/lib/money";
 
 export const metadata: Metadata = { title: "الموظفين" };
 
@@ -26,6 +28,11 @@ export default async function EmployeesPage() {
           </Link>
         }
       />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={UserRound} label="على رأس العمل" value={String(employees?.filter((e) => e.active).length ?? 0)} note={`${employees?.filter((e) => e.is_rep && e.active).length ?? 0} مندوب`} />
+        <StatCard icon={BadgeDollarSign} tone="gold" label="الرواتب الاسمية بالدينار" value={formatAmount((employees ?? []).filter((e) => e.active && e.salary_currency === "IQD").reduce((a, e) => a + Number(e.base_salary), 0))} unit="د.ع" href="/payroll" />
+        <StatCard icon={Wallet} tone="red" label="سلف باقية" value={formatAmount([...owed.values()].reduce((a, v) => a + v, 0))} note="بعملة راتب كل موظف" />
+      </div>
       {!employees?.length ? (
         <EmptyState title="ماكو موظفين" body="أضف الموظفين برواتبهم حتى يدخلون بمسير الرواتب." action={{ href: "/employees/new", label: "إضافة موظف" }} />
       ) : (

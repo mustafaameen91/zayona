@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Banknote, CalendarClock, Receipt } from "lucide-react";
+import { StatCard } from "@/components/StatCard";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { Badge, EmptyState, Table } from "@/components/ui";
-import { formatMoney, type Currency } from "@/lib/money";
+import { formatMoney, type Currency, formatAmount } from "@/lib/money";
 import { formatDate, todayBaghdad } from "@/lib/dates";
 import { SALE_STATUS } from "@/lib/sales";
 
@@ -39,6 +41,11 @@ export default async function SalesPage(props: PageProps<"/sales">) {
           </Link>
         }
       />
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 mb-6">
+        <StatCard icon={Receipt} label="مبيعات الشهر" value={formatAmount(total)} unit="د.ع" note={`${sales?.length ?? 0} بيعة`} />
+        <StatCard icon={CalendarClock} tone="blue" label="بالأقساط" value={formatAmount((sales ?? []).filter((x) => x.kind === "installment").reduce((a, x) => a + Number(x.total_iqd), 0))} unit="د.ع" />
+        <StatCard icon={Banknote} tone="gold" label="نقدي" value={formatAmount((sales ?? []).filter((x) => x.kind === "cash").reduce((a, x) => a + Number(x.total_iqd), 0))} unit="د.ع" />
+      </div>
       <form className="mb-4 flex flex-wrap gap-2">
         <input type="month" name="month" defaultValue={month} dir="ltr" className="field w-auto" aria-label="الشهر" />
         <select name="kind" defaultValue={kind} className="field w-auto" aria-label="نوع البيع">

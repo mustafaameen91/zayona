@@ -35,7 +35,7 @@ export function StatCard({
       </span>
       <div className="min-w-0">
         <p className="text-[13px] text-ink-soft">{label}</p>
-        <p className={`mt-0.5 text-[19px] sm:text-[22px] font-semibold leading-tight tracking-[-0.01em] ${danger ? "text-overdue" : "text-ink"}`}>
+        <p className={`mt-0.5 whitespace-nowrap text-[19px] sm:text-[22px] font-semibold leading-tight tracking-[-0.01em] ${danger ? "text-overdue" : "text-ink"}`}>
           {value}
           {unit && <span className="ms-1 text-[12px] font-medium text-ink-faint">{unit}</span>}
         </p>
@@ -45,7 +45,7 @@ export function StatCard({
   );
   const cls = "card flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4 sm:px-5";
   return href ? (
-    <Link href={href} className={`${cls} transition-shadow duration-200 hover:shadow-[0_1px_2px_rgba(16,40,32,0.05),0_14px_32px_-14px_rgba(16,40,32,0.22)]`}>
+    <Link href={href} className={`${cls} transition-shadow duration-200 hover:border-velvet-200`}>
       {body}
     </Link>
   ) : (

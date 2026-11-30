@@ -20,3 +20,6 @@ export function parseAmount(input: FormDataEntryValue | null | undefined): numbe
   if (!/^\d+(\.\d+)?$/.test(ascii)) return null;
   return Number(ascii);
 }
+
+/** "1,350,000" with no currency, for places that print the unit separately. */
+export const formatAmount = (v: unknown) => Math.round(Number(v ?? 0)).toLocaleString("en-US");
