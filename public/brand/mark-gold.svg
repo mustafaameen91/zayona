@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 110 232 310" role="img" aria-label="بورصة زيونة">
+  <path d="M156 404 V236 a100 100 0 0 1 200 0 V404" fill="none" stroke="#0B5A45" stroke-width="22" stroke-linejoin="round"/>
+  <rect x="196" y="320" width="30" height="64" rx="8" fill="#A88A52"/>
+  <rect x="241" y="282" width="30" height="102" rx="8" fill="#A88A52"/>
+  <rect x="286" y="238" width="30" height="146" rx="8" fill="#0B5A45"/>
+</svg>

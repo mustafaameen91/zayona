@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#0B5A45"/>
+  <!-- arch: the shop's doorway -->
+  <g transform="translate(256 256) scale(.8) translate(-256 -256)"><path d="M156 404 V236 a100 100 0 0 1 200 0 V404" fill="none" stroke="#C4A469" stroke-width="22" stroke-linejoin="round"/>
+  <!-- three rising installments -->
+  <rect x="196" y="320" width="30" height="64" rx="8" fill="#C4A469"/>
+  <rect x="241" y="282" width="30" height="102" rx="8" fill="#C4A469"/>
+  <rect x="286" y="238" width="30" height="146" rx="8" fill="#E2CC9A"/>
+</g></svg>

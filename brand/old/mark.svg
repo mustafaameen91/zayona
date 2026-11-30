@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="بورصة زيونة">
+  <rect width="512" height="512" rx="112" fill="#0E3B2E"/>
+  <g transform="translate(256 256) scale(1.14) translate(-244 -250)">
+    <!-- ز: calligraphic stroke, thick head tapering to a fine tail -->
+    <path fill="#C9A24A" d="M306 186 C 346 256, 352 330, 306 376 C 268 414, 200 420, 138 392 C 196 400, 246 388, 270 356 C 300 316, 290 256, 250 200 Q 276 166, 306 186 Z"/>
+    <!-- dot as a diamond: value -->
+    <path fill="#E6C77A" d="M286 86 L 322 122 L 286 158 L 250 122 Z"/>
+  </g>
+</svg>

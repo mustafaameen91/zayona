@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* بورصة زيونة — tokens. Green velvet holds the tools; gold marks money and the current choice. */
+@theme {
+  --font-sans: var(--font-readex), system-ui, sans-serif;
+
+  --color-velvet-950: #063a2c;
+  --color-velvet-900: #0b5a45;
+  --color-velvet-800: #0f6a52;
+  --color-velvet-700: #13785d;
+  --color-velvet-200: #c2ded2;
+  --color-velvet-100: #e2f0e9;
+
+  --color-gold-600: #7f6435;
+  --color-gold-500: #c4a469;
+  --color-gold-300: #e2cc9a;
+  --color-gold-100: #f5eddc;
+
+  --color-ground: #f3f6f4;
+  --color-panel: #ffffff;
+  --color-line: #dae4df;
+  --color-ink: #10201a;
+  --color-ink-soft: #4a5b54;
+  --color-ink-faint: #6c7c75;
+
+  --color-overdue: #b42318;
+  --color-overdue-soft: #fdecea;
+  --color-due: #a15c07;
+  --color-due-soft: #fdf3e2;
+  --color-paid: #18794e;
+  --color-paid-soft: #e6f4ec;
+
+  --radius-panel: 12px;
+  --radius-control: 10px;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-ground);
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Money is read in columns: figures always align. */
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--color-gold-300);
+    color: var(--color-velvet-950);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input,
+  select,
+  textarea {
+    caret-color: var(--color-velvet-900);
+  }
+  * {
+    scrollbar-color: var(--color-velvet-200) transparent;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded-[var(--radius-control)] border border-line bg-panel px-3.5 h-11 text-[15px] text-ink placeholder:text-ink-faint transition-colors duration-150 hover:border-velvet-200 focus:border-velvet-700 focus:outline-none focus:ring-2 focus:ring-velvet-100 disabled:opacity-60 aria-[invalid=true]:border-overdue;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[var(--radius-control)] bg-velvet-900 text-white text-[15px] font-medium transition-colors duration-150 hover:bg-velvet-800 active:bg-velvet-950 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-[var(--radius-control)] border border-line bg-panel text-ink text-[15px] transition-colors duration-150 hover:bg-velvet-100 active:bg-velvet-200 disabled:opacity-60;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
