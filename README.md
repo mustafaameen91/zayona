@@ -13,7 +13,7 @@ npx supabase start          # يحتاج Docker
 cp .env.example .env.local  # واملأ القيم من مخرجات supabase start
 npx web-push generate-vapid-keys   # لمفاتيح الإشعارات
 node --env-file=.env.local scripts/create-user.mjs <email> <password> "<الاسم>"   # حساب شريك (مدير)
-npm run dev
+npm run dev                 # http://localhost:3210
 ```
 
 التسجيل العام مقفول. الحسابات تنسوي بس بـ `scripts/create-user.mjs`، وهو اللي يضيفها لقائمة المدراء (`app_admins`). أي حساب برّا القائمة ما يشوف شي.
