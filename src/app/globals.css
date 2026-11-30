@@ -1,37 +1,58 @@
 @import "tailwindcss";
 
-/* بورصة زيونة — tokens. Green velvet holds the tools; gold marks money and the current choice. */
+/*
+ * بورصة زيونة — tokens. Direction: the Flowly dashboard the user chose (2026-11-30):
+ * a soft cool ground, white cards lifted by one soft shadow, tinted icon chips, smooth charts,
+ * one gradient feature card. Brand: emerald + gold, arch logo.
+ * Token names (velvet, gold, ground, panel, ink…) are kept so every page restyles from here.
+ */
 @theme {
   --font-sans: var(--font-readex), system-ui, sans-serif;
 
-  --color-velvet-950: #063a2c;
+  /* emerald: brand, primary action, active nav */
+  --color-velvet-950: #06402f;
   --color-velvet-900: #0b5a45;
-  --color-velvet-800: #0f6a52;
-  --color-velvet-700: #13785d;
-  --color-velvet-200: #c2ded2;
-  --color-velvet-100: #e2f0e9;
+  --color-velvet-800: #0e6b52;
+  --color-velvet-700: #12805f;
+  --color-velvet-200: #bfe3d4;
+  --color-velvet-100: #e6f4ee;
+  --color-velvet-50: #f1f9f5;
 
-  --color-gold-600: #7f6435;
+  /* gold: money accents */
+  --color-gold-600: #8a6420;
   --color-gold-500: #c4a469;
   --color-gold-300: #e2cc9a;
-  --color-gold-100: #f5eddc;
+  --color-gold-100: #f8efdd;
 
-  --color-ground: #f3f6f4;
+  /* surfaces and ink */
+  --color-ground: #f3f6f5;
   --color-panel: #ffffff;
-  --color-line: #dae4df;
-  --color-ink: #10201a;
-  --color-ink-soft: #4a5b54;
-  --color-ink-faint: #6c7c75;
+  --color-line: #e7ecea;
+  --color-ink: #13201b;
+  --color-ink-soft: #55635d;
+  --color-ink-faint: #7b8883;
 
-  --color-overdue: #b42318;
+  /* status */
+  --color-overdue: #c0352b;
   --color-overdue-soft: #fdecea;
-  --color-due: #a15c07;
-  --color-due-soft: #fdf3e2;
-  --color-paid: #18794e;
-  --color-paid-soft: #e6f4ec;
+  --color-due: #a8620a;
+  --color-due-soft: #fdf3e3;
+  --color-paid: #12805f;
+  --color-paid-soft: #e6f4ee;
 
-  --radius-panel: 12px;
-  --radius-control: 10px;
+  /* chart series (validated: CVD ΔE 28, labels carry the gold's low contrast) */
+  --color-series-1: #1a9e77;
+  --color-series-2: #d4952a;
+
+  /* icon chips */
+  --color-chip-emerald: #e3f3ec;
+  --color-chip-gold: #f8efdd;
+  --color-chip-blue: #e6eefb;
+  --color-chip-red: #fdeceb;
+
+  --radius-panel: 18px;
+  --radius-control: 12px;
+  --shadow-card: 0 1px 2px rgba(16, 40, 32, 0.04), 0 8px 24px -12px rgba(16, 40, 32, 0.12);
 }
 
 @layer base {
@@ -40,18 +61,17 @@
     background: var(--color-ground);
     -webkit-tap-highlight-color: transparent;
   }
-  /* Money is read in columns: figures always align. */
   body {
     font-variant-numeric: tabular-nums;
   }
   ::selection {
-    background: var(--color-gold-300);
+    background: var(--color-velvet-200);
     color: var(--color-velvet-950);
   }
   :focus-visible {
-    outline: 2px solid var(--color-gold-500);
+    outline: 2px solid var(--color-velvet-700);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
   input,
   select,
@@ -59,19 +79,22 @@
     caret-color: var(--color-velvet-900);
   }
   * {
-    scrollbar-color: var(--color-velvet-200) transparent;
+    scrollbar-color: #cfd8d4 transparent;
   }
 }
 
 @layer components {
+  .card {
+    @apply rounded-[var(--radius-panel)] bg-panel shadow-[var(--shadow-card)];
+  }
   .field {
-    @apply block w-full rounded-[var(--radius-control)] border border-line bg-panel px-3.5 h-11 text-[15px] text-ink placeholder:text-ink-faint transition-colors duration-150 hover:border-velvet-200 focus:border-velvet-700 focus:outline-none focus:ring-2 focus:ring-velvet-100 disabled:opacity-60 aria-[invalid=true]:border-overdue;
+    @apply block w-full rounded-[var(--radius-control)] border border-line bg-panel px-3.5 h-11 text-[15px] text-ink placeholder:text-ink-faint transition-colors duration-150 hover:border-[#d3dcd8] focus:border-velvet-700 focus:outline-none focus:ring-4 focus:ring-velvet-100 disabled:opacity-60 aria-[invalid=true]:border-overdue aria-[invalid=true]:bg-overdue-soft;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[var(--radius-control)] bg-velvet-900 text-white text-[15px] font-medium transition-colors duration-150 hover:bg-velvet-800 active:bg-velvet-950 disabled:opacity-60 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-[var(--radius-control)] bg-velvet-900 text-white text-[15px] font-medium shadow-[0_6px_16px_-8px_rgba(11,90,69,0.6)] transition-colors duration-150 hover:bg-velvet-800 active:bg-velvet-950 disabled:opacity-60 disabled:pointer-events-none;
   }
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-[var(--radius-control)] border border-line bg-panel text-ink text-[15px] transition-colors duration-150 hover:bg-velvet-100 active:bg-velvet-200 disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-[var(--radius-control)] bg-panel text-ink text-[15px] shadow-[var(--shadow-card)] transition-colors duration-150 hover:bg-velvet-50 active:bg-velvet-100 disabled:opacity-60;
   }
 }
 

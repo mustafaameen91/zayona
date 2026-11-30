@@ -8,7 +8,7 @@ related_targets: ["src/app/login/page.tsx"]
 Scope: app shell (navigation, page header pattern) and login. Mode: Operate.
 Audience: the two partners, all-day use, desktop at the counter and phone on the move. Task: reach any module in one or two taps; see money state at a glance.
 Constraints: Arabic RTL, brand green #0E3B2E + gold #C9A24A pinned by user, logo in brand/.
-Decision round skipped: the user told me to proceed without approval on 2026-11-30; assigned direction built unattended.
+Redesign 2026-11-30: user pinned the Flowly Dashboard reference (Dribbble). Earlier gold-souk direction retired.
 
 ## Direction contract
 THESIS: The shop's ledger as a gold-souk display tray: deep green velvet holds the tools, gold marks only what is money or the current choice. Refuses the grey SaaS admin with a blue accent.

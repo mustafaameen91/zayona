@@ -11,6 +11,7 @@ export const LEDGER_KIND: Record<string, string> = {
   transfer_out: "تحويل صادر",
   transfer_in: "تحويل وارد",
   salary: "رواتب",
+  advance: "سلفة موظف",
 };
 
 /** Where a ledger row's source record lives. */
@@ -22,6 +23,8 @@ export function ledgerHref(source: string, linkId: string | null): string | null
       return linkId && `/suppliers/${linkId}`;
     case "expense":
       return "/expenses";
+    case "advance":
+      return linkId && `/employees/${linkId}`;
     case "partner_injection":
     case "partner_repayment":
       return "/partners";

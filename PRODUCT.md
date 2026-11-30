@@ -36,7 +36,8 @@ Full functional spec: [SPEC.md](SPEC.md). Task list: [TODO.md](TODO.md).
 ## Brand Commitments
 
 - Name: بورصة زيونة (Zayona Bourse).
-- Colours: emerald green #0B5A45 and champagne gold #C4A469. The user rejected the earlier darker olive-leaning green and the yellow-leaning gold.
+- Colours: emerald green #0B5A45 and champagne gold #C4A469 (user: logo fixed, colours flexible).
+- Visual direction (2026-11-30): the user rejected the first design as empty and template-like, declined two rounds of generated directions, and chose the Dribbble shot "Flowly Dashboard" (Designflöd) as the look: soft cool ground, white cards with one soft shadow, tinted icon chips, smooth line chart, gradient feature card, recent-transactions list, progress bars. Built in emerald instead of Flowly's blue.
 - Logo: an arch (the shop doorway) holding three rising bars (installments), in `brand/` (mark.svg, mark-gold.svg, lockup.svg). Replaced the earlier ز mark at the user's request; old files in `brand/old/`, other candidates in `brand/options/`.
 
 ## Evidence on Hand

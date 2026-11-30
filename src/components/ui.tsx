@@ -7,7 +7,7 @@ import { useFormStatus } from "react-dom";
 export type FormState = { error?: string; fieldErrors?: Record<string, string>; ok?: string; at?: number };
 
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-[var(--radius-panel)] border border-line bg-panel ${className}`}>{children}</section>;
+  return <section className={`card ${className}`}>{children}</section>;
 }
 
 export function Field({
@@ -113,19 +113,27 @@ export function FormMessage({ state }: { state: FormState }) {
 
 type Tone = "neutral" | "paid" | "due" | "overdue" | "gold";
 const tones: Record<Tone, string> = {
-  neutral: "bg-velvet-100 text-velvet-900",
+  neutral: "bg-ground text-ink-soft",
   paid: "bg-paid-soft text-paid",
   due: "bg-due-soft text-due",
   overdue: "bg-overdue-soft text-overdue",
   gold: "bg-gold-100 text-gold-600",
 };
 export function Badge({ tone = "neutral", children }: { tone?: Tone; children: ReactNode }) {
-  return <span className={`inline-flex items-center h-6 px-2.5 rounded-full text-[12.5px] font-medium whitespace-nowrap ${tones[tone]}`}>{children}</span>;
+  return (
+    <span className={`inline-flex items-center gap-1.5 h-6 px-2.5 rounded-full text-[12.5px] font-medium whitespace-nowrap ${tones[tone]}`}>
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
+      {children}
+    </span>
+  );
 }
 
 export function EmptyState({ title, body, action }: { title: string; body: string; action?: { href: string; label: string } }) {
   return (
-    <Panel className="px-6 py-12 text-center">
+    <Panel className="px-6 py-14 text-center">
+      <span aria-hidden className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-chip-emerald text-velvet-900">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M4 12h10M4 17h7" /></svg>
+      </span>
       <p className="text-[16px] font-semibold text-ink">{title}</p>
       <p className="mx-auto mt-1.5 max-w-md text-[14.5px] leading-relaxed text-ink-soft">{body}</p>
       {action && (
@@ -141,7 +149,7 @@ export function EmptyState({ title, body, action }: { title: string; body: strin
 export function Table({ children }: { children: ReactNode }) {
   return (
     <Panel className="relative overflow-x-auto">
-      <table className="w-full min-w-[640px] text-[14.5px] [&_th]:h-11 [&_th]:px-4 [&_th]:text-start [&_th]:font-medium [&_th]:text-ink-soft [&_th]:bg-ground/60 [&_th]:border-b [&_th]:border-line [&_td]:px-4 [&_td]:py-3 [&_tbody_tr]:border-b [&_tbody_tr]:border-line [&_tbody_tr:last-child]:border-0 [&_tbody_tr:hover]:bg-ground/50">
+      <table className="w-full min-w-[640px] text-[14.5px] [&_th]:h-12 [&_th]:px-5 [&_th]:text-start [&_th]:text-[12.5px] [&_th]:font-medium [&_th]:text-ink-faint [&_th]:border-b [&_th]:border-line [&_td]:px-5 [&_td]:py-3.5 [&_tbody_tr]:border-b [&_tbody_tr]:border-line/70 [&_tbody_tr:last-child]:border-0 [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-velvet-50/60">
         {children}
       </table>
     </Panel>
